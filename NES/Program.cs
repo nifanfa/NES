@@ -8,7 +8,7 @@ namespace NES
     static class Program
     {
 
-        public static NES NES;
+        public static Emulator NES;
 
         /// <summary>
         /// The main entry point for the application.
@@ -19,7 +19,7 @@ namespace NES
             Application.SetCompatibleTextRenderingDefault(false);
             
 
-            using (NES = new NES())
+            using (NES = new Emulator())
             {
                 Application.EnableVisualStyles();
 

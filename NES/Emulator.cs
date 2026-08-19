@@ -9,7 +9,7 @@ using System.IO;
 
 namespace NES
 {
-    public partial class NES : Form
+    public partial class Emulator : Form
     {
         MemoryStream fsOpenRom;
         Registers registers;
@@ -275,7 +275,7 @@ namespace NES
             pictureBox1.Image = image;
         }
 
-        public NES()
+        public Emulator()
         {
             InitializeComponent();
             resetGame();

@@ -1,6 +1,6 @@
 ﻿namespace NES
 {
-    partial class NES
+    partial class Emulator
     {
         /// <summary>
         /// Required designer variable.

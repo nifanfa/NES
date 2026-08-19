@@ -6,7 +6,7 @@ namespace NES
     public class PPU
     {
         MemoryMap memory;
-        NES tn;
+        Emulator tn;
 
         public Color BGColor;
 
@@ -746,7 +746,7 @@ namespace NES
         }
         #endregion
 
-        public PPU(MemoryMap memoryRef, NES tnRef)
+        public PPU(MemoryMap memoryRef, Emulator tnRef)
         {
             memory = memoryRef;
             tn = tnRef;

@@ -13,7 +13,7 @@ namespace NES
 {
     public class GameRender
     {
-        NES NES;
+        Emulator NES;
         Bitmap textureScreenBuffer;
 
         // Setup background color to use with Alpha
@@ -58,7 +58,7 @@ namespace NES
             Program.NES.Present(textureScreenBuffer);
         }
 
-        public GameRender(NES formObject)
+        public GameRender(Emulator formObject)
         {
             NES = formObject;
             InitializeGame();

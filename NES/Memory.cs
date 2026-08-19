@@ -12,6 +12,7 @@ namespace NES
         Mappers mappers;
         Input input;
         Emulator tn;
+        APU apu;
 
         /* -----   MEMORY MAP   -----
            
@@ -149,6 +150,15 @@ namespace NES
             }
             #endregion
 
+            #region Write to APU
+            else if ((addr >= 0x4000 && addr <= 0x4013) || addr == 0x4015 || addr == 0x4017)
+            {
+                memCPU[addr] = data;
+                if (apu != null)
+                    apu.WriteRegister(addr, data);
+            }
+            #endregion
+
             #region Mappers
             else if (addr >= 0x8000 && addr <= 0xFFFF)
             {
@@ -226,6 +236,13 @@ namespace NES
             else if (addr == 0x4016)
             {
                 return input.ReadJoypad();
+            }
+            #endregion
+
+            #region Read APU Status
+            else if (addr == 0x4015 && apu != null)
+            {
+                return apu.ReadStatus();
             }
             #endregion
 
@@ -726,6 +743,11 @@ namespace NES
             {
                 memCPU[0x2002] &= 0xBF;
             }
+        }
+
+        public void AttachAPU(APU audioProcessingUnit)
+        {
+            apu = audioProcessingUnit;
         }
         
         // Memory Map Constructor

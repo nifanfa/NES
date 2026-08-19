@@ -1,13 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows.Forms;
-using System.ComponentModel;
-using System.Data;
-using System.Text;
-using System.IO;
+using System.Runtime.InteropServices;
 
 namespace NES
 {
@@ -16,46 +10,48 @@ namespace NES
         Emulator NES;
         Bitmap textureScreenBuffer;
 
-        // Setup background color to use with Alpha
-        Color colorBG;
-
-        Graphics graphics;
+        byte[] displayBuffer;
         
         public void InitializeGame()
         {
-            textureScreenBuffer = new Bitmap(256, 240);
-
-            graphics = Graphics.FromImage(textureScreenBuffer);
-
-            // Set the initial background color
-            colorBG = Color.DarkMagenta;
+            textureScreenBuffer = new Bitmap(256, 240, PixelFormat.Format32bppArgb);
+            displayBuffer = new byte[256 * 240 * 4];
         }
 
         public void WriteBitmap(byte[] byteToWrite, Color XColor)
         {
-            graphics.Clear(XColor);
-
-            int w = 0;
-            int h = 0;
-
-            for(int i = 0; i < byteToWrite.Length; i+=4) 
+            for (int i = 0; i < byteToWrite.Length; i += 4)
             {
-                Color color = Color.FromArgb(byteToWrite[i + 3], byteToWrite[i+2], byteToWrite[i + 1], byteToWrite[i + 0]);
-                if (color.A != 0)
+                if (byteToWrite[i + 3] == 0)
                 {
-                    textureScreenBuffer.SetPixel(w, h, color);
+                    displayBuffer[i] = XColor.B;
+                    displayBuffer[i + 1] = XColor.G;
+                    displayBuffer[i + 2] = XColor.R;
+                    displayBuffer[i + 3] = 0xFF;
                 }
-                //
-                w++;
-                //256*240
-                if(w == 256) 
+                else
                 {
-                    w = 0;
-                    h++;
+                    displayBuffer[i] = byteToWrite[i];
+                    displayBuffer[i + 1] = byteToWrite[i + 1];
+                    displayBuffer[i + 2] = byteToWrite[i + 2];
+                    displayBuffer[i + 3] = byteToWrite[i + 3];
                 }
             }
 
-            Program.NES.Present(textureScreenBuffer);
+            Rectangle area = new Rectangle(0, 0, 256, 240);
+            BitmapData bitmapData = textureScreenBuffer.LockBits(area, ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
+            try
+            {
+                // Format32bppArgb is tightly packed for this bitmap (stride
+                // is 256 * 4), so one native copy avoids 240 interop calls.
+                Marshal.Copy(displayBuffer, 0, bitmapData.Scan0, displayBuffer.Length);
+            }
+            finally
+            {
+                textureScreenBuffer.UnlockBits(bitmapData);
+            }
+
+            NES.Present(textureScreenBuffer);
         }
 
         public GameRender(Emulator formObject)
@@ -64,9 +60,10 @@ namespace NES
             InitializeGame();
         }
 
-        public void DrawPoint(Graphics graphics,int X,int Y,Color color) 
+        public void DrawPoint(Graphics graphics, int X, int Y, Color color)
         {
-            graphics.FillRectangle(new SolidBrush(color), X, Y, 1, 1);
+            using (SolidBrush brush = new SolidBrush(color))
+                graphics.FillRectangle(brush, X, Y, 1, 1);
         }
     }
 }

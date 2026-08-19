@@ -35,7 +35,7 @@ namespace NES
                     {
                         NES.runGame();
 
-                        if (updateForm++ >= 1000)
+                        if (updateForm++ >= 50)
                         {
                             Application.DoEvents();
                             updateForm = 0;

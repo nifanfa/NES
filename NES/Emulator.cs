@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using System.IO;
+using System.Threading;
 
 namespace NES
 {
@@ -16,6 +17,8 @@ namespace NES
         MemoryMap memory;
         Mappers mappers;
         CPU cpu;
+        APU apu;
+        WaveOutAudio audio;
         GameRender gameRender;
         Input input;
         PPU ppu;
@@ -34,22 +37,37 @@ namespace NES
         public int VBlankTime = 20 * 341 * 5;
         public byte MapperNumber;
         public bool rendering = false;
+        private const int AudioLowWatermarkBytes = APU.PcmSampleRate * APU.PcmBytesPerSample / 10;
+        private const int AudioHighWatermarkBytes = APU.PcmSampleRate * APU.PcmBytesPerSample / 5;
+        private const int AudioMaximumBufferedBytes = APU.PcmSampleRate * APU.PcmBytesPerSample / 4;
+        private bool skipVideoFrames;
         #endregion
 
         public void runGame()
         {
             if (bolRunGame && !cpu.badOpCode)
-            {   
+            {
+                // The APU buffer is the real-time clock. Keep roughly a
+                // quarter second of PCM queued, not seconds of delayed audio.
+                if (audio != null && audio.IsAvailable && audio.BufferedByteCount >= AudioMaximumBufferedBytes)
+                {
+                    Thread.Sleep(1);
+                    return;
+                }
+
                 if (cpu.intTotalCpuCycles < intMaxCPUCycles)
                 {
+                    int cpuCyclesBefore = cpu.intTotalCpuCycles;
                     cpu.execOpCode();
 
                     ppu.RunPPU(cpu.intTotalCpuCycles);
+                    apu.Clock((cpu.intTotalCpuCycles - cpuCyclesBefore) / 15);
                 }
 
                 if (ppu.bolReadyToRender)
                 {
-                    gameRender.WriteBitmap(ppu.byteBGFrame, ppu.BGColor);
+                    if (ppu.bolRenderCurrentFrame)
+                        gameRender.WriteBitmap(ppu.byteBGFrame, ppu.BGColor);
 
                     ppu.bolReadyToRender = false;
 
@@ -143,10 +161,21 @@ namespace NES
             //
             label1.Visible = true;
 
+            if (audio != null)
+            {
+                if (apu != null)
+                    apu.FlushPcm();
+                audio.Dispose();
+            }
+
             registers = new Registers();
             input = new Input();
             mappers = new Mappers();
             memory = new MemoryMap(registers, input, this, mappers);
+            apu = new APU(memory.ReadPRG);
+            audio = new WaveOutAudio(APU.PcmSampleRate);
+            apu.PcmOutput = audio.Write;
+            memory.AttachAPU(apu);
             ppu = new PPU(memory, this);
             cpu = new CPU(memory, input, ppu, registers);
 
@@ -237,7 +266,10 @@ namespace NES
         private void tmrFPS_Tick(object sender, EventArgs e)
         {
             this.Text = ("FPS: ") + Convert.ToString(intFPS) + "  NameTable: " + String.Format("{0:x4}", ppu.nameTable) + "  Mapper #: " + Convert.ToString(MapperNumber)
-                        + ", Bank: " + Convert.ToString(memory.MapperBank);
+                        + ", Bank: " + Convert.ToString(memory.MapperBank)
+                        + ", Audio: " + Convert.ToString(audio.QueuedBufferCount) + " queued, "
+                        + Convert.ToString(audio.PendingByteCount / 1024) + " KB, underruns: "
+                        + Convert.ToString(audio.UnderflowCount);
             intFPS = 0;
         }
 
@@ -270,9 +302,39 @@ namespace NES
             cpu.intTotalCpuCycles += cycles * 15;
         }
 
+        public bool ShouldRenderVideoFrame()
+        {
+            if (audio == null || !audio.IsAvailable)
+                return true;
+
+            int bufferedBytes = audio.BufferedByteCount;
+            if (skipVideoFrames)
+            {
+                if (bufferedBytes >= AudioHighWatermarkBytes)
+                    skipVideoFrames = false;
+            }
+            else if (bufferedBytes < AudioLowWatermarkBytes)
+            {
+                skipVideoFrames = true;
+            }
+
+            return !skipVideoFrames;
+        }
+
         public void Present(Image image) 
         {
             pictureBox1.Image = image;
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            if (audio != null)
+            {
+                if (apu != null)
+                    apu.FlushPcm();
+                audio.Dispose();
+            }
+            base.OnFormClosed(e);
         }
 
         public Emulator()

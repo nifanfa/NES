@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows;
-using System.Windows.Forms;
 
 namespace NES
 {
@@ -80,20 +75,20 @@ namespace NES
         int sprPal = 0;
 
         // Color for Palettes to use
-        public byte[,] byteColors = new byte[64, 4] {{0x75, 0x75, 0x75, 0x00}, {0x27, 0x1B, 0x8F, 0x00}, {0x00, 0x00, 0xAB, 0x00}, {0x47, 0x00, 0x9F, 0x00}, {0x8F, 0x00, 0x77, 0x00}, {0xAB, 0x00, 0x13, 0x00}, {0xA7, 0x00, 0x00, 0x00}, {0x7F, 0x0B, 0x00, 0x00}, 
-                                                {0x43, 0x2F, 0x00, 0x00}, {0x00, 0x47, 0x00, 0x00}, {0x00, 0x51, 0x00, 0x00}, {0x00, 0x3F, 0x17, 0x00}, {0x1B, 0x3F, 0x5F, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, 
-                                                {0xBC, 0xBC, 0xBC, 0x00}, {0x00, 0x73, 0xEF, 0x00}, {0x23, 0x3B, 0xEF, 0x00}, {0x83, 0x00, 0xF3, 0x00}, {0xBF, 0x00, 0xBF, 0x00}, {0xE7, 0x00, 0x5B, 0x00}, {0xDB, 0x2B, 0x00, 0x00}, {0xCB, 0x4F, 0x0F, 0x00}, 
-                                                {0x8B, 0x73, 0x00, 0x00}, {0x00, 0x97, 0x00, 0x00}, {0x00, 0xAB, 0x00, 0x00}, {0x00, 0x93, 0x3B, 0x00}, {0x00, 0x83, 0x8B, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, 
-                                                {0xFF, 0xFF, 0xFF, 0x00}, {0x3F, 0xBF, 0xFF, 0x00}, {0x5F, 0x97, 0xFF, 0x00}, {0xA7, 0x8B, 0xFD, 0x00}, {0xF7, 0x7B, 0xFF, 0x00}, {0xFF, 0x77, 0xB7, 0x00}, {0xFF, 0x77, 0x63, 0x00}, {0xFF, 0x9B, 0x3B, 0x00}, 
-                                                {0xF3, 0xBF, 0x3F, 0x00}, {0x83, 0xD3, 0x13, 0x00}, {0x4F, 0xDF, 0x4B, 0x00}, {0x58, 0xF8, 0x98, 0x00}, {0x00, 0xEB, 0xDB, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, 
-                                                {0xFF, 0xFF, 0xFF, 0x00}, {0xAB, 0xE7, 0xFF, 0x00}, {0xC7, 0xD7, 0xFF, 0x00}, {0xD7, 0xCB, 0xFF, 0x00}, {0xFF, 0xC7, 0xFF, 0x00}, {0xFF, 0xC7, 0xDB, 0x00}, {0xFF, 0xBF, 0xB3, 0x00}, {0xFF, 0xDB, 0xAB, 0x00}, 
+        public byte[,] byteColors = new byte[64, 4] {{0x75, 0x75, 0x75, 0x00}, {0x27, 0x1B, 0x8F, 0x00}, {0x00, 0x00, 0xAB, 0x00}, {0x47, 0x00, 0x9F, 0x00}, {0x8F, 0x00, 0x77, 0x00}, {0xAB, 0x00, 0x13, 0x00}, {0xA7, 0x00, 0x00, 0x00}, {0x7F, 0x0B, 0x00, 0x00},
+                                                {0x43, 0x2F, 0x00, 0x00}, {0x00, 0x47, 0x00, 0x00}, {0x00, 0x51, 0x00, 0x00}, {0x00, 0x3F, 0x17, 0x00}, {0x1B, 0x3F, 0x5F, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00},
+                                                {0xBC, 0xBC, 0xBC, 0x00}, {0x00, 0x73, 0xEF, 0x00}, {0x23, 0x3B, 0xEF, 0x00}, {0x83, 0x00, 0xF3, 0x00}, {0xBF, 0x00, 0xBF, 0x00}, {0xE7, 0x00, 0x5B, 0x00}, {0xDB, 0x2B, 0x00, 0x00}, {0xCB, 0x4F, 0x0F, 0x00},
+                                                {0x8B, 0x73, 0x00, 0x00}, {0x00, 0x97, 0x00, 0x00}, {0x00, 0xAB, 0x00, 0x00}, {0x00, 0x93, 0x3B, 0x00}, {0x00, 0x83, 0x8B, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00},
+                                                {0xFF, 0xFF, 0xFF, 0x00}, {0x3F, 0xBF, 0xFF, 0x00}, {0x5F, 0x97, 0xFF, 0x00}, {0xA7, 0x8B, 0xFD, 0x00}, {0xF7, 0x7B, 0xFF, 0x00}, {0xFF, 0x77, 0xB7, 0x00}, {0xFF, 0x77, 0x63, 0x00}, {0xFF, 0x9B, 0x3B, 0x00},
+                                                {0xF3, 0xBF, 0x3F, 0x00}, {0x83, 0xD3, 0x13, 0x00}, {0x4F, 0xDF, 0x4B, 0x00}, {0x58, 0xF8, 0x98, 0x00}, {0x00, 0xEB, 0xDB, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00},
+                                                {0xFF, 0xFF, 0xFF, 0x00}, {0xAB, 0xE7, 0xFF, 0x00}, {0xC7, 0xD7, 0xFF, 0x00}, {0xD7, 0xCB, 0xFF, 0x00}, {0xFF, 0xC7, 0xFF, 0x00}, {0xFF, 0xC7, 0xDB, 0x00}, {0xFF, 0xBF, 0xB3, 0x00}, {0xFF, 0xDB, 0xAB, 0x00},
                                                 {0xFF, 0xE7, 0xA3, 0x00}, {0xE3, 0xFF, 0xA3, 0x00}, {0xAB, 0xF3, 0xBF, 0x00}, {0xB3, 0xFF, 0xCF, 0x00}, {0x9F, 0xFF, 0xF3, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x00, 0x00}};
 
         // RunPPU Variables
         public int tsPpu;
         public int cntScanline = -2;
         public int cntScanlineCycle;
-        
+
         #endregion
 
         public void renderPixel()
@@ -101,7 +96,7 @@ namespace NES
             #region Draw Background to Frame Buffer
 
             // ---------------- BACKGROUND DRAWING ------------------
-            
+
             // Check to see if BG is turned on
             if ((memory.memCPU[0x2001] & 0x08) == 0x08)
             { bolDrawBG = true; }
@@ -148,25 +143,25 @@ namespace NES
                 // of the remaining 7 pixels in that tile. x-------.
                 //if (bolNewTile)
                 //{
-                    bolNewTile = false;
+                bolNewTile = false;
 
-                    // Get tile Row (0-29) and Column (0-31)
-                    row = bgTileNumber / 32;
-                    col = bgTileNumber % 32;
+                // Get tile Row (0-29) and Column (0-31)
+                row = bgTileNumber / 32;
+                col = bgTileNumber % 32;
 
-                    // Get Block Row (0-7) and Column (0-7)
-                    brow = row / 4;
-                    bcol = col / 4;
+                // Get Block Row (0-7) and Column (0-7)
+                brow = row / 4;
+                bcol = col / 4;
 
-                    // Get modulus within each Block's Row (0-3) and Column (0-3)
-                    bmrow = row % 4;
-                    bmcol = col % 4;
+                // Get modulus within each Block's Row (0-3) and Column (0-3)
+                bmrow = row % 4;
+                bmcol = col % 4;
 
-                    // Get the attribute byte associated with the tile using the Block Row and Block Column
-                    byte byteAttr = memory.memPPU[nameTable + 0x03C0 + (8 * brow + bcol)];
+                // Get the attribute byte associated with the tile using the Block Row and Block Column
+                byte byteAttr = memory.memPPU[nameTable + 0x03C0 + (8 * brow + bcol)];
 
-                    // Get the Palette to use by shifting a certain number of bits found in the lookup table
-                    pal = 0x3F00 + ((byteAttr >> (bytePal[bmrow, bmcol])) & 0x03) * 4;
+                // Get the Palette to use by shifting a certain number of bits found in the lookup table
+                pal = 0x3F00 + ((byteAttr >> (bytePal[bmrow, bmcol])) & 0x03) * 4;
                 //}
 
                 // Get Nametable Byte
@@ -217,51 +212,51 @@ namespace NES
 
             #region Draw Sprites to Frame Buffer
 
-                // Check to see if BG is turned on
-                if ((memory.memCPU[0x2001] & 0x10) == 0x10)
-                { bolDrawSprites = true; }
-                else
-                { bolDrawSprites = false; }
+            // Check to see if BG is turned on
+            if ((memory.memCPU[0x2001] & 0x10) == 0x10)
+            { bolDrawSprites = true; }
+            else
+            { bolDrawSprites = false; }
 
-                if (bolDrawSprites)
+            if (bolDrawSprites)
+            {
+                pixelX = (pixelM % 256);
+
+                if (scanlineChanged)
                 {
-                    pixelX = (pixelM % 256);
+                    // Reset scanlineChanged so it does not enter 'if' unless new scanline
+                    scanlineChanged = false;
 
-                    if (scanlineChanged)
+                    // Check each sprite in OAM until you find a good one (64 Sprites * 4 Attribute Bytes)
+                    CheckScanlineForSprites();
+                }
+
+                if (spritesFound)
+                {
+                    if (GetSpriteToDraw())
                     {
-                        // Reset scanlineChanged so it does not enter 'if' unless new scanline
-                        scanlineChanged = false;
+                        int y = cntScanline;
+                        int x = pixelX;
 
-                        // Check each sprite in OAM until you find a good one (64 Sprites * 4 Attribute Bytes)
-                        CheckScanlineForSprites();
-                    }
-
-                    if (spritesFound)
-                    {
-                        if (GetSpriteToDraw())
+                        // Check for 0 Sprite Hit
+                        if (bgAlpha != 0 && spriteToDraw[spriteIndex] == 0)// && setAlpha != 0 && ((memory.memCPU[0x2001] & 0x10) == 0x10) && ((memory.memCPU[0x2001] & 0x08) == 0x08))
                         {
-                            int y = cntScanline;
-                            int x = pixelX;
+                            memory.memCPU[0x2002] |= 0x40;
+                        }
 
-                            // Check for 0 Sprite Hit
-                            if (bgAlpha != 0 && spriteToDraw[spriteIndex] == 0)// && setAlpha != 0 && ((memory.memCPU[0x2001] & 0x10) == 0x10) && ((memory.memCPU[0x2001] & 0x08) == 0x08))
-                            {
-                                memory.memCPU[0x2002] |= 0x40;
-                            }
+                        if (bytePTableResult != 0 && ((memory.memSPRRAM[spriteToDraw[spriteIndex] + 2] & 0x20) == 0x00) || (bgAlpha == 0))
+                        {
+                            int intPixelColor = memory.memPPU[sprPal + bytePTableResult] & 0x3F;
 
-                            if (bytePTableResult != 0 && ((memory.memSPRRAM[spriteToDraw[spriteIndex] + 2] & 0x20) == 0x00) || (bgAlpha == 0))
-                            {
-                                int intPixelColor = memory.memPPU[sprPal + bytePTableResult] & 0x3F;
-
-                                drawSprites(x, y, pixel, byteColors[intPixelColor, 2], 0);
-                                drawSprites(x, y, pixel, byteColors[intPixelColor, 1], 1);
-                                drawSprites(x, y, pixel, byteColors[intPixelColor, 0], 2);
-                                drawSprites(x, y, pixel, setAlpha, 3);
-                            }
+                            drawSprites(x, y, pixel, byteColors[intPixelColor, 2], 0);
+                            drawSprites(x, y, pixel, byteColors[intPixelColor, 1], 1);
+                            drawSprites(x, y, pixel, byteColors[intPixelColor, 0], 2);
+                            drawSprites(x, y, pixel, setAlpha, 3);
                         }
                     }
                 }
-                #endregion
+            }
+            #endregion
         }
 
         public void RunPPU(int runto)
@@ -285,15 +280,15 @@ namespace NES
             // VBLANK Time - 20 Scanlines
             if (tsPpu < tn.VBlankTime)
             {
-                if(!tn.bolReset)
+                if (!tn.bolReset)
                     memory.setVblank(true);
-                
+
                 // Make sure the system has not just been reset and check to see if Interrupt is enabled on VBLANK
                 if ((memory.memCPU[0x2000] & 0x80) == 0x80 && !tn.bolReset)
                 {
                     tn.NMIHandler();
                 }
-                
+
                 tn.bolReset = false;
                 tsPpu = tn.VBlankTime;   // Do nothing during VBlank until the next 'if' statement is false
                 //tsPpu += tn.VBlankTime;  // (FIX ME!!!!!!)  THIS SHOULD BE +=, but it slows down a lot for some reason!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -387,13 +382,13 @@ namespace NES
             if (pixelM == 0)
             {
                 v = memory.t;
-                
+
                 scrollYFine = (byte)((v & 0x7000) >> 12);
-                
+
                 NTIndex = (v >> 10) & 0x03;
                 scrollIndex = (v & 0x03FF);
-                nameTable = 0x2000 +(NTIndex * 0x0400);
-                
+                nameTable = 0x2000 + (NTIndex * 0x0400);
+
                 scanlineChanged = true;
 
                 bolNewTile = true;
@@ -434,7 +429,7 @@ namespace NES
 
                 // Get NameTable
                 NTIndex = (byte)((v & 0x0C00) >> 10);
-                nameTable = 0x2000 +(NTIndex * 0x0400);
+                nameTable = 0x2000 + (NTIndex * 0x0400);
 
                 bolNewTile = true;
             }
@@ -446,7 +441,7 @@ namespace NES
                 fX = memory.fineX;
             }
 
-            nameTable = 0x2000 +(NTIndex * 0x0400);
+            nameTable = 0x2000 + (NTIndex * 0x0400);
 
             /********************************* NEED TO FIX THIS MEMORY MASKING STUFF ****************************/
             nameTable = memory.AddressMask(nameTable);
@@ -483,7 +478,7 @@ namespace NES
             /********************************* NEED TO FIX THIS MEMORY MASKING STUFF ****************************/
             nTable = memory.AddressMask(nTable);
             /***************************************************************************************************/
-            
+
             // UpdateDrawLocation();
 
             #region Get Palette for each tile
@@ -551,12 +546,14 @@ namespace NES
         {
             // Update all previously retreived sprite values as the new current values
             spritesFound = spritesFoundT;           // Stores the location of each sprite found
-            spriteToDraw = spriteToDrawT;           // Number of sprites found
+            byte[] spriteToDrawSwap = spriteToDraw;
+            spriteToDraw = spriteToDrawT;           // Stores the sprites used by the current scanline
+            spriteToDrawT = spriteToDrawSwap;       // Reuse the previous buffer for the next scanline
             spriteIndex = spriteIndexT;             // Any sprites found?
             memory.memCPU[0x2002] &= memCPU2002T;   // Reset '8 sprites on a scanline' bit
 
             // Reset Temp Sprite Values for next evaluation
-            spriteToDrawT = new byte[8];    // Stores the location of each sprite found
+            //spriteToDrawT = new byte[8];    // Stores the location of each sprite found
             spriteIndexT = 0x00;            // Number of sprites found
             spritesFoundT = false;          // Any sprites found?
             memCPU2002T = 0xDF;             // Reset '8 sprites on a scanline' bit
@@ -606,7 +603,7 @@ namespace NES
 
         bool GetSpriteToDraw()
         {
-            for (byte i = 0; i <= intNumSprites; i++ )
+            for (byte i = 0; i <= intNumSprites; i++)
             {
                 // Set flipping
                 int sprPixel = memory.memSPRRAM[spriteToDraw[i] + 3];
@@ -650,7 +647,7 @@ namespace NES
 
             // #### Get bytes from SPRRAM ####
             #region Get OAM Pattern Table Bytes
-            
+
             // If the sprites are 8x8
             if ((memory.memCPU[0x2000] & 0x20) == 0x00) // for 8x8 sprites
             {
@@ -666,7 +663,7 @@ namespace NES
                 byte bytePTable2a = memory.memPPU[spritePatternTableAddr + memory.memSPRRAM[spriteToDraw[i] + 1] * 16 + line + 8];  // Get sprite data piece 2 to combine with data piece 1 to get color of pixel
 
                 // Combine data and get color of pixel
-                bytePTableResult = (byte)(((bytePTable2 >> temp) & 0x01) | (((bytePTable2a >> temp) & 0x01) * 2)); 
+                bytePTableResult = (byte)(((bytePTable2 >> temp) & 0x01) | (((bytePTable2a >> temp) & 0x01) * 2));
             }
             // Else If the sprites are 8x16
             else if ((memory.memCPU[0x2000] & 0x20) == 0x20) // for 8x16 sprites
@@ -687,7 +684,7 @@ namespace NES
 
                     byte bytePTable2 = memory.memPPU[byteTemp * 16 + intOffset + line];  // Get sprite data piece 1 to combine with data piece 2 to get color of pixel
                     byte bytePTable2a = memory.memPPU[byteTemp * 16 + intOffset + line + 8];  // Get sprite data piece 2 to combine with data piece 1 to get color of pixel
-                    
+
                     // Combine data and get color of pixel
                     bytePTableResult = (byte)(((bytePTable2 >> temp) & 0x01) | (((bytePTable2a >> temp) & 0x01) * 2));
                 }
@@ -701,7 +698,7 @@ namespace NES
 
                     byte bytePTable2b = memory.memPPU[byteTemp * 16 + intOffset + line + 8];  // Get sprite data piece 1 to combine with data piece 2 to get color of pixel
                     byte bytePTable2c = memory.memPPU[byteTemp * 16 + intOffset + line + 8 + 8];  // Get sprite data piece 2 to combine with data piece 1 to get color of pixel
-                    
+
                     // Combine data and get color of pixel
                     bytePTableResult = (byte)(((bytePTable2b >> temp) & 0x01) | (((bytePTable2c >> temp) & 0x01) * 2));
                 }
@@ -753,6 +750,8 @@ namespace NES
         {
             memory = memoryRef;
             tn = tnRef;
-        }    
+
+            spriteToDrawT = new byte[8];    // Stores the location of each sprite found
+        }
     }
 }
